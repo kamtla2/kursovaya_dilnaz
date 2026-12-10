@@ -23,5 +23,5 @@ jobs:
 
       - name: Run Part 3 (MARSH File & Search)
         run: |
-          echo "=== PART 3: MARSH ROUTES ===" >> $GITHUB_STEP_SUMMARY
+          echo "=== PART 3: MARSHROUTES ===" >> $GITHUB_STEP_SUMMARY
           ./part3 < input_part3.txt | tee -a $GITHUB_STEP_SUMMARY

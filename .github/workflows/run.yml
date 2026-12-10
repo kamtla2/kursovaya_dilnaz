@@ -1,0 +1,27 @@
+name: Build and Run Practical Parts (Dilnaz AB-23)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile Part 2 and Part 3
+        run: |
+          g++ -std=c++17 part2_pointers.cpp -o part2
+          g++ -std=c++17 part3_marsh.cpp -o part3
+
+      - name: Run Part 2 (Struct Pointers)
+        run: |
+          echo "=== PART 2: STRUCT POINTERS ===" >> $GITHUB_STEP_SUMMARY
+          ./part2 | tee -a $GITHUB_STEP_SUMMARY
+
+      - name: Run Part 3 (MARSH File & Search)
+        run: |
+          echo "=== PART 3: MARSH ROUTES ===" >> $GITHUB_STEP_SUMMARY
+          ./part3 < input_part3.txt | tee -a $GITHUB_STEP_SUMMARY
